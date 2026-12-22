@@ -1,0 +1,36 @@
+[package]
+name = "slint-global-menu"
+version = "0.2.0"
+edition = "2021"
+description = "Cross-platform global menu bar for Slint applications (Cutefish, KDE Plasma, macOS)"
+license = "MIT OR Apache-2.0"
+repository = "https://codeberg.org/you/slint-global-menu"
+keywords = ["slint", "menu", "wayland", "dbus", "gui"]
+categories = ["gui", "os::macos-apis", "os::unix-apis"]
+rust-version = "1.75"
+include = [
+    "src/**/*.rs",
+    "protocols/**/*.xml",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+]
+
+[dependencies]
+log = "0.4"
+raw-window-handle = "0.6"
+slint = "1.9"
+
+[build-dependencies]
+wayland-scanner = "0.31"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+serde = { version = "1", features = ["derive"] }
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-client = "0.31"
+wayland-protocols-plasma = { version = "0.3", features = ["client"] }
+zbus = { version = "5", features = ["async-io"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = "0.15"
+objc2-foundation = "0.2"
